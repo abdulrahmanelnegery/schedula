@@ -1,10 +1,10 @@
-# Booking Frontend
+# Schedula — Frontend
 
-Angular 20 web app for the appointment booking platform. Customers book services, admins manage everything.
+Angular 20 web app for Schedula, an appointment booking platform. Customers book services, admins manage everything.
 
 **Stack:** Angular 20 · TypeScript 5 · SCSS · Angular Material
 
-**Backend:** [booking-backend](https://github.com/abdulrahman-muhammed-07/booking-backend) — Laravel 12 REST API
+**Backend:** [schedula-backend](https://github.com/abdulrahman-muhammed-07/schedula-backend) — Laravel 12 REST API
 
 ---
 
@@ -19,13 +19,26 @@ Angular 20 web app for the appointment booking platform. Customers book services
 ## Local Setup
 
 ```bash
-git clone git@github.com:abdulrahman-muhammed-07/booking-frontend.git
-cd booking-frontend
+git clone git@github-personal:abdulrahman-muhammed-07/schedula-frontend.git
+cd schedula-frontend
 npm install
 ng serve
 ```
 
 Runs on `http://localhost:4200`. Expects the backend running at `http://localhost:8000`.
+
+---
+
+## Branching Strategy
+
+| Branch | Purpose |
+|--------|---------|
+| `master` | Production — only merges from `staging` |
+| `staging` | Pre-production testing |
+| `develop` | Integration branch — feature branches merge here |
+| `feat/*` | New features |
+| `fix/*` | Bug fixes |
+| `hotfix/*` | Emergency production fixes (branch from `master`) |
 
 ---
 
@@ -53,11 +66,3 @@ Runs on `http://localhost:4200`. Expects the backend running at `http://localhos
 |------|---------------|
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phase-by-phase plan to production |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Folder structure, routing, state, API layer |
-
----
-
-## Development Status
-
-Currently a clean Angular 20 scaffold. Active development starts after the backend Phase 1 is complete.
-
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full plan.
