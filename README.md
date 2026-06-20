@@ -1,10 +1,12 @@
-# Schedula — Frontend
+# Schedula
 
 Angular 20 web app for Schedula, an appointment booking platform. Customers book services, admins manage everything.
 
-**Stack:** Angular 20 · TypeScript 5 · SCSS · Angular Material
+**Stack:** Angular 20 · TypeScript 5 · SCSS
 
-**Backend:** [schedula-api](https://github.com/abdulrahman-muhammed-07/schedula-api) — Laravel 12 REST API
+**API:** [schedula-api](https://github.com/abdulrahman-muhammed-07/schedula-api) — Laravel 12
+
+**Local workspace:** `~/Apps/personal/Schedula/`
 
 ---
 
@@ -25,7 +27,7 @@ npm install
 ng serve
 ```
 
-Runs on `http://localhost:4200`. Expects the backend running at `http://localhost:8000`.
+Runs on `http://localhost:4200`. Requires the API running at `http://localhost:8000`.
 
 ---
 
@@ -33,30 +35,51 @@ Runs on `http://localhost:4200`. Expects the backend running at `http://localhos
 
 | Branch | Purpose |
 |--------|---------|
-| `master` | Production — only merges from `staging` |
+| `master` | Production — merges from `staging` only |
 | `staging` | Pre-production testing |
-| `develop` | Integration branch — feature branches merge here |
+| `develop` | Integration — feature branches merge here |
 | `feat/*` | New features |
 | `fix/*` | Bug fixes |
-| `hotfix/*` | Emergency production fixes (branch from `master`) |
+| `hotfix/*` | Emergency fixes branched from `master` |
 
 ---
 
-## Screens (Planned)
+## Current Status
 
-| Screen | Route | Status |
-|--------|-------|--------|
-| Service listing | `/` | ⏳ Pending |
-| Employee selection | `/services/:id/employees` | ⏳ Pending |
-| Availability + booking form | `/book/:empId/:svcId` | ⏳ Pending |
-| Confirmation | `/confirmation/:uuid` | ⏳ Pending |
-| Login | `/login` | ⏳ Pending |
-| Register | `/register` | ⏳ Pending |
-| My appointments | `/my/appointments` | ⏳ Pending |
-| Admin dashboard | `/admin` | ⏳ Pending |
-| Admin appointments | `/admin/appointments` | ⏳ Pending |
-| Admin employees | `/admin/employees` | ⏳ Pending |
-| Admin services | `/admin/services` | ⏳ Pending |
+| Area | Status |
+|------|--------|
+| Project scaffold (Angular 20, standalone) | ✅ Done |
+| HTTP layer + interceptors | ⏳ Pending |
+| Auth service + guards | ⏳ Pending |
+| Service listing page | ⏳ Pending |
+| Employee selection page | ⏳ Pending |
+| Availability picker + booking form | ⏳ Pending |
+| Booking confirmation page | ⏳ Pending |
+| Login / register pages | ⏳ Pending |
+| My appointments | ⏳ Pending |
+| Cancel appointment flow | ⏳ Pending |
+| Admin dashboard | ⏳ Pending |
+| Admin — employees, services, schedules | ⏳ Pending |
+| Responsive / mobile layout | ⏳ Pending |
+| Production deployment | ⏳ Pending |
+
+---
+
+## Screens
+
+| Screen | Route |
+|--------|-------|
+| Service listing | `/` |
+| Employee selection | `/services/:id/employees` |
+| Availability + booking form | `/book/:empId/:svcId` |
+| Confirmation | `/confirmation/:uuid` |
+| Login | `/login` |
+| Register | `/register` |
+| My appointments | `/my/appointments` |
+| Admin dashboard | `/admin` |
+| Admin appointments | `/admin/appointments` |
+| Admin employees | `/admin/employees` |
+| Admin services | `/admin/services` |
 
 ---
 
