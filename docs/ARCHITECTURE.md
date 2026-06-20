@@ -108,7 +108,7 @@ No store. Signals + service-level `signal()` for:
 
 ## API Models
 
-All models mirror the backend API response shape exactly. See `docs/API.md` in `schedula-backend` for field definitions.
+All models mirror the backend API response shape exactly. See `docs/API.md` in `schedula-api` for field definitions.
 
 ```ts
 // src/app/models/appointment.model.ts

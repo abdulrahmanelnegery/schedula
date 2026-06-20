@@ -4,7 +4,7 @@ Angular 20 web app for Schedula, an appointment booking platform. Customers book
 
 **Stack:** Angular 20 · TypeScript 5 · SCSS · Angular Material
 
-**Backend:** [schedula-backend](https://github.com/abdulrahman-muhammed-07/schedula-backend) — Laravel 12 REST API
+**Backend:** [schedula-api](https://github.com/abdulrahman-muhammed-07/schedula-api) — Laravel 12 REST API
 
 ---
 
@@ -19,8 +19,8 @@ Angular 20 web app for Schedula, an appointment booking platform. Customers book
 ## Local Setup
 
 ```bash
-git clone git@github-personal:abdulrahman-muhammed-07/schedula-frontend.git
-cd schedula-frontend
+git clone git@github-personal:abdulrahman-muhammed-07/schedula.git
+cd schedula
 npm install
 ng serve
 ```
