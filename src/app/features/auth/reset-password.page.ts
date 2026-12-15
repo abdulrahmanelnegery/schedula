@@ -32,7 +32,11 @@ import { passwordsMatch } from './register.page';
           </label>
           <label>
             Confirm new password
-            <input formControlName="password_confirmation" type="password" autocomplete="new-password" />
+            <input
+              formControlName="password_confirmation"
+              type="password"
+              autocomplete="new-password"
+            />
             @if (form.hasError('mismatch') && form.controls.password_confirmation.touched) {
               <small class="field-error">Passwords do not match.</small>
             }

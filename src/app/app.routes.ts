@@ -6,7 +6,8 @@ export const routes: Routes = [
   {
     path: '',
     title: 'Book an appointment · Schedula',
-    loadComponent: () => import('./features/booking/services-list.page').then((m) => m.ServicesListPage),
+    loadComponent: () =>
+      import('./features/booking/services-list.page').then((m) => m.ServicesListPage),
   },
   {
     path: 'services/:id/employees',

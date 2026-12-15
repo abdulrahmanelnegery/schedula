@@ -57,7 +57,9 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
           @if (error()) {
             <p class="alert error" role="alert">{{ error() }}</p>
           }
-          <button class="btn primary" type="submit" [disabled]="!email || loading()">Show it</button>
+          <button class="btn primary" type="submit" [disabled]="!email || loading()">
+            Show it
+          </button>
         </form>
       </section>
     }
@@ -76,8 +78,7 @@ export class ConfirmationPage {
 
   constructor() {
     const state = inject(Router).getCurrentNavigation()?.extras.state as
-      | { appointment?: Appointment }
-      | undefined;
+      { appointment?: Appointment } | undefined;
     this.justBooked = !!state?.appointment;
     if (state?.appointment) {
       this.appointment.set(state.appointment);

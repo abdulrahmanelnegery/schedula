@@ -1,13 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import {
-  Appointment,
-  Availability,
-  BookingRequest,
-  Employee,
-  Paginated,
-  Service,
-} from '../models';
+import { Appointment, Availability, BookingRequest, Employee, Paginated, Service } from '../models';
 import { ApiService } from './api.service';
 
 /** Public booking flow and the signed-in customer's own appointments. */

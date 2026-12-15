@@ -56,7 +56,9 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
                     (picked)="newSlot.set($event)"
                   />
                   <div class="actions">
-                    <button class="btn" type="button" (click)="rescheduling.set(null)">Keep current time</button>
+                    <button class="btn" type="button" (click)="rescheduling.set(null)">
+                      Keep current time
+                    </button>
                     <button
                       class="btn primary"
                       type="button"
@@ -86,9 +88,18 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
 
       @if (lastPage() > 1) {
         <nav class="pager" aria-label="Pages">
-          <button class="btn" type="button" [disabled]="page() <= 1" (click)="load(page() - 1)">Previous</button>
+          <button class="btn" type="button" [disabled]="page() <= 1" (click)="load(page() - 1)">
+            Previous
+          </button>
           <span>Page {{ page() }} of {{ lastPage() }}</span>
-          <button class="btn" type="button" [disabled]="page() >= lastPage()" (click)="load(page() + 1)">Next</button>
+          <button
+            class="btn"
+            type="button"
+            [disabled]="page() >= lastPage()"
+            (click)="load(page() + 1)"
+          >
+            Next
+          </button>
         </nav>
       }
     }
@@ -128,7 +139,9 @@ export class MyAppointmentsPage {
   }
 
   protected isUpcoming(a: Appointment): boolean {
-    return a.status !== 'canceled' && !a.canceled_at && new Date(a.starts_at).getTime() > Date.now();
+    return (
+      a.status !== 'canceled' && !a.canceled_at && new Date(a.starts_at).getTime() > Date.now()
+    );
   }
 
   protected startReschedule(a: Appointment): void {
@@ -141,13 +154,19 @@ export class MyAppointmentsPage {
     if (!confirm(`Cancel ${a.service?.title ?? 'this appointment'}?`)) {
       return;
     }
-    this.run(this.booking.cancel(a.uuid), 'Appointment canceled. A confirmation email is on its way.');
+    this.run(
+      this.booking.cancel(a.uuid),
+      'Appointment canceled. A confirmation email is on its way.',
+    );
   }
 
   protected reschedule(a: Appointment): void {
     const slot = this.newSlot();
     if (slot) {
-      this.run(this.booking.reschedule(a.uuid, slot), 'Appointment moved. We emailed you the new time.');
+      this.run(
+        this.booking.reschedule(a.uuid, slot),
+        'Appointment moved. We emailed you the new time.',
+      );
     }
   }
 
@@ -156,7 +175,9 @@ export class MyAppointmentsPage {
     this.error.set(null);
     request.subscribe({
       next: (updated) => {
-        this.appointments.update((list) => list.map((x) => (x.uuid === updated.uuid ? updated : x)));
+        this.appointments.update((list) =>
+          list.map((x) => (x.uuid === updated.uuid ? updated : x)),
+        );
         this.rescheduling.set(null);
         this.notice.set(message);
         this.busy.set(false);

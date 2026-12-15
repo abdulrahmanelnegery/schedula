@@ -62,7 +62,10 @@ describe('SlotPickerComponent', () => {
     const { fixture, el } = create();
     http
       .expectOne((r) => r.url === url)
-      .flush({ message: 'This employee does not offer that service.' }, { status: 422, statusText: 'x' });
+      .flush(
+        { message: 'This employee does not offer that service.' },
+        { status: 422, statusText: 'x' },
+      );
     fixture.detectChanges();
     expect(el.querySelector('.alert.error')?.textContent).toContain('does not offer');
   });

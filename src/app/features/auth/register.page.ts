@@ -1,5 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { toApiError } from '../../shared/api-error';
@@ -41,7 +47,11 @@ export function passwordsMatch(group: AbstractControl): ValidationErrors | null 
         </label>
         <label>
           Confirm password
-          <input formControlName="password_confirmation" type="password" autocomplete="new-password" />
+          <input
+            formControlName="password_confirmation"
+            type="password"
+            autocomplete="new-password"
+          />
           @if (form.hasError('mismatch') && form.controls.password_confirmation.touched) {
             <small class="field-error">Passwords do not match.</small>
           }

@@ -2,7 +2,9 @@
   <div class="container bar">
     <a routerLink="/" class="brand">Schedula</a>
     <nav aria-label="Main">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Book</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Book</a
+      >
       <a routerLink="/lookup" routerLinkActive="active">Find a booking</a>
       @if (auth.isAuthenticated()) {
         <a routerLink="/my/appointments" routerLinkActive="active">My appointments</a>

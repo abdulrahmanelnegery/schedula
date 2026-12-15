@@ -49,7 +49,9 @@ import { toApiError } from '../../shared/api-error';
           </fieldset>
           <div class="actions">
             <button class="btn" type="button" (click)="editing.set(null)">Cancel</button>
-            <button class="btn primary" type="submit" [disabled]="form.invalid || saving()">Save</button>
+            <button class="btn primary" type="submit" [disabled]="form.invalid || saving()">
+              Save
+            </button>
           </div>
         </form>
       </section>

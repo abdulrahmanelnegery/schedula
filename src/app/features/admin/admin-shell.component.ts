@@ -6,7 +6,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <nav class="tabs" aria-label="Admin">
-      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Dashboard</a
+      >
       <a routerLink="/admin/appointments" routerLinkActive="active">Appointments</a>
       <a routerLink="/admin/employees" routerLinkActive="active">Employees</a>
       <a routerLink="/admin/services" routerLinkActive="active">Services</a>

@@ -24,11 +24,15 @@ import { toApiError } from '../../shared/api-error';
         <h2>{{ editing() === 0 ? 'New service' : 'Edit service' }}</h2>
         <form [formGroup]="form" (ngSubmit)="save()" novalidate class="grid-3">
           <label>Title <input formControlName="title" /></label>
-          <label>Minutes <input formControlName="duration" type="number" min="5" max="480" step="5" /></label>
+          <label
+            >Minutes <input formControlName="duration" type="number" min="5" max="480" step="5"
+          /></label>
           <label>Price <input formControlName="price" type="number" min="0" step="0.01" /></label>
           <div class="actions">
             <button class="btn" type="button" (click)="editing.set(null)">Cancel</button>
-            <button class="btn primary" type="submit" [disabled]="form.invalid || saving()">Save</button>
+            <button class="btn primary" type="submit" [disabled]="form.invalid || saving()">
+              Save
+            </button>
           </div>
         </form>
       </section>
@@ -37,7 +41,12 @@ import { toApiError } from '../../shared/api-error';
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Service</th><th>Minutes</th><th>Price</th><th></th></tr>
+          <tr>
+            <th>Service</th>
+            <th>Minutes</th>
+            <th>Price</th>
+            <th></th>
+          </tr>
         </thead>
         <tbody>
           @for (s of services(); track s.id) {

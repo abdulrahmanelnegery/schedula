@@ -86,9 +86,18 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
         </table>
       </div>
       <nav class="pager" aria-label="Pages">
-        <button class="btn" type="button" [disabled]="page() <= 1" (click)="load(page() - 1)">Previous</button>
+        <button class="btn" type="button" [disabled]="page() <= 1" (click)="load(page() - 1)">
+          Previous
+        </button>
         <span>Page {{ page() }} of {{ lastPage() }} · {{ total() }} total</span>
-        <button class="btn" type="button" [disabled]="page() >= lastPage()" (click)="load(page() + 1)">Next</button>
+        <button
+          class="btn"
+          type="button"
+          [disabled]="page() >= lastPage()"
+          (click)="load(page() + 1)"
+        >
+          Next
+        </button>
       </nav>
     }
   `,
@@ -148,14 +157,19 @@ export class AdminAppointmentsPage implements OnInit {
     if (status === a.status) {
       return;
     }
-    if (status === 'canceled' && !confirm(`Cancel ${a.name}'s appointment? They will get an email.`)) {
+    if (
+      status === 'canceled' &&
+      !confirm(`Cancel ${a.name}'s appointment? They will get an email.`)
+    ) {
       this.resetRow(a);
       return;
     }
     this.saving.set(a.uuid);
     this.admin.setStatus(a.uuid, status).subscribe({
       next: (updated) => {
-        this.appointments.update((list) => list.map((x) => (x.uuid === updated.uuid ? { ...x, ...updated } : x)));
+        this.appointments.update((list) =>
+          list.map((x) => (x.uuid === updated.uuid ? { ...x, ...updated } : x)),
+        );
         this.saving.set(null);
       },
       error: (err: unknown) => {
