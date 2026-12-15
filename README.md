@@ -101,29 +101,6 @@ The production build puts every page in its own chunk; the first load is 319.98 
 
 The production build calls the API at `/api/v1` on its own domain, so the app and the API sit behind one web server with no CORS. [`deploy/nginx.conf`](deploy/nginx.conf) is an example site: static files with a fallback to `index.html`, and `/api/` proxied to Laravel.
 
----
-
-## Current Status
-
-| Area | Status |
-|------|--------|
-| Project scaffold (Angular 20, standalone) | ✅ Done |
-| HTTP layer + interceptors | ✅ Done |
-| Auth service + guards | ✅ Done |
-| Service listing page | ✅ Done |
-| Employee selection page | ✅ Done |
-| Availability picker + booking form | ✅ Done |
-| Booking confirmation + lookup | ✅ Done |
-| Login / register / password reset | ✅ Done |
-| My appointments, cancel, reschedule | ✅ Done |
-| Admin dashboard | ✅ Done |
-| Admin: appointments, employees, services, working hours | ✅ Done |
-| Responsive / mobile layout, dark mode | ✅ Done |
-| Unit tests + CI (75 tests, API contract check) | ✅ Done |
-| Production deployment | ⏳ Pending |
-
----
-
 ## Screens
 
 Captured by Playwright from the real app (`e2e/screenshots.mjs`, run by the Page screenshots workflow) against recorded API responses from the seeded demo salon.
@@ -187,20 +164,6 @@ Dark mode and a phone:
 | Admin working hours | `/admin/employees/:id` |
 | Admin services | `/admin/services` |
 
----
-
-## Branching Strategy
-
-| Branch | Purpose |
-|--------|---------|
-| `master` | Production |
-| `staging` | Pre-production testing |
-| `develop` | Integration; feature branches merge here |
-| `feat/*`, `fix/*` | Features and fixes |
-| `hotfix/*` | Emergency fixes branched from `master` |
-
----
-
 ## Project Docs
 
 | File | What it covers |
@@ -209,4 +172,3 @@ Dark mode and a phone:
 | [`docs/FLOWS.md`](docs/FLOWS.md) | 7 Mermaid diagrams: booking, the request pipeline, guards, sign in, cancel and move, admin status changes, working hours |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Folder structure, how the parts talk, patterns, routing |
 | [`docs/TESTS.md`](docs/TESTS.md) | Measured test counts, coverage and bundle size per page, with charts |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phase-by-phase plan to production |
