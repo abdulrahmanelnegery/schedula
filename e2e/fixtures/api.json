@@ -1,0 +1,2611 @@
+{
+  "recordedAt": "2026-12-15T21:21:23.065Z",
+  "source": "http://127.0.0.1:8010/api/v1",
+  "entries": {
+    "GET /services": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "title": "Haircut",
+          "slug": "haircut",
+          "duration_minutes": 30,
+          "price_cents": 2500,
+          "price_formatted": "25.00",
+          "employees": [
+            {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "Hair Coloring",
+          "slug": "hair-coloring",
+          "duration_minutes": 90,
+          "price_cents": 8000,
+          "price_formatted": "80.00",
+          "employees": [
+            {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Beard Trim",
+          "slug": "beard-trim",
+          "duration_minutes": 20,
+          "price_cents": 1500,
+          "price_formatted": "15.00",
+          "employees": [
+            {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "Deep Conditioning",
+          "slug": "deep-conditioning",
+          "duration_minutes": 45,
+          "price_cents": 4000,
+          "price_formatted": "40.00",
+          "employees": [
+            {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Full Hair Treatment",
+          "slug": "full-hair-treatment",
+          "duration_minutes": 120,
+          "price_cents": 12000,
+          "price_formatted": "120.00",
+          "employees": [
+            {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            }
+          ]
+        }
+      ]
+    },
+    "GET /services/1": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "title": "Haircut",
+        "slug": "haircut",
+        "duration_minutes": 30,
+        "price_cents": 2500,
+        "price_formatted": "25.00",
+        "employees": [
+          {
+            "id": 1,
+            "name": "Sarah Johnson",
+            "slug": "sarah-johnson",
+            "profile_photo_url": null
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "slug": "leila-hassan",
+            "profile_photo_url": null
+          }
+        ]
+      }
+    },
+    "GET /employees?service_id=1": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /employees/1": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "Sarah Johnson",
+        "slug": "sarah-johnson",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 4,
+            "title": "Deep Conditioning",
+            "slug": "deep-conditioning",
+            "duration_minutes": 45,
+            "price_cents": 4000,
+            "price_formatted": "40.00"
+          },
+          {
+            "id": 2,
+            "title": "Hair Coloring",
+            "slug": "hair-coloring",
+            "duration_minutes": 90,
+            "price_cents": 8000,
+            "price_formatted": "80.00"
+          },
+          {
+            "id": 1,
+            "title": "Haircut",
+            "slug": "haircut",
+            "duration_minutes": 30,
+            "price_cents": 2500,
+            "price_formatted": "25.00"
+          }
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-15&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-15",
+        "duration_minutes": 30,
+        "slots": []
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-16&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-16",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-16T09:20:00+00:00",
+          "2026-12-16T09:50:00+00:00",
+          "2026-12-16T10:20:00+00:00",
+          "2026-12-16T10:50:00+00:00",
+          "2026-12-16T11:20:00+00:00",
+          "2026-12-16T11:50:00+00:00",
+          "2026-12-16T12:20:00+00:00",
+          "2026-12-16T12:50:00+00:00",
+          "2026-12-16T13:20:00+00:00",
+          "2026-12-16T13:50:00+00:00",
+          "2026-12-16T14:20:00+00:00",
+          "2026-12-16T14:50:00+00:00",
+          "2026-12-16T15:20:00+00:00",
+          "2026-12-16T15:50:00+00:00",
+          "2026-12-16T16:20:00+00:00",
+          "2026-12-16T16:50:00+00:00",
+          "2026-12-16T17:20:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-17&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-17",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-17T09:00:00+00:00",
+          "2026-12-17T09:30:00+00:00",
+          "2026-12-17T10:00:00+00:00",
+          "2026-12-17T10:30:00+00:00",
+          "2026-12-17T11:00:00+00:00",
+          "2026-12-17T11:30:00+00:00",
+          "2026-12-17T12:00:00+00:00",
+          "2026-12-17T12:30:00+00:00",
+          "2026-12-17T13:20:00+00:00",
+          "2026-12-17T13:50:00+00:00",
+          "2026-12-17T14:20:00+00:00",
+          "2026-12-17T14:50:00+00:00",
+          "2026-12-17T15:20:00+00:00",
+          "2026-12-17T15:50:00+00:00",
+          "2026-12-17T16:20:00+00:00",
+          "2026-12-17T16:50:00+00:00",
+          "2026-12-17T17:20:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-18&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-18",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-18T09:00:00+00:00",
+          "2026-12-18T09:30:00+00:00",
+          "2026-12-18T10:00:00+00:00",
+          "2026-12-18T10:30:00+00:00",
+          "2026-12-18T11:00:00+00:00",
+          "2026-12-18T11:30:00+00:00",
+          "2026-12-18T12:00:00+00:00",
+          "2026-12-18T12:30:00+00:00",
+          "2026-12-18T13:00:00+00:00",
+          "2026-12-18T13:30:00+00:00",
+          "2026-12-18T14:00:00+00:00",
+          "2026-12-18T14:30:00+00:00",
+          "2026-12-18T15:00:00+00:00",
+          "2026-12-18T15:30:00+00:00",
+          "2026-12-18T16:00:00+00:00",
+          "2026-12-18T16:30:00+00:00",
+          "2026-12-18T17:00:00+00:00",
+          "2026-12-18T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-19&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-19",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-19T10:00:00+00:00",
+          "2026-12-19T10:30:00+00:00",
+          "2026-12-19T11:00:00+00:00",
+          "2026-12-19T11:30:00+00:00",
+          "2026-12-19T12:00:00+00:00",
+          "2026-12-19T12:30:00+00:00",
+          "2026-12-19T13:00:00+00:00",
+          "2026-12-19T13:30:00+00:00",
+          "2026-12-19T14:00:00+00:00",
+          "2026-12-19T14:30:00+00:00",
+          "2026-12-19T15:00:00+00:00",
+          "2026-12-19T15:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-20&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-20",
+        "duration_minutes": 30,
+        "slots": []
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-21&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-21",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-21T09:00:00+00:00",
+          "2026-12-21T09:30:00+00:00",
+          "2026-12-21T10:00:00+00:00",
+          "2026-12-21T10:30:00+00:00",
+          "2026-12-21T11:30:00+00:00",
+          "2026-12-21T12:00:00+00:00",
+          "2026-12-21T12:30:00+00:00",
+          "2026-12-21T13:00:00+00:00",
+          "2026-12-21T13:30:00+00:00",
+          "2026-12-21T14:00:00+00:00",
+          "2026-12-21T14:30:00+00:00",
+          "2026-12-21T15:00:00+00:00",
+          "2026-12-21T15:30:00+00:00",
+          "2026-12-21T16:00:00+00:00",
+          "2026-12-21T16:30:00+00:00",
+          "2026-12-21T17:00:00+00:00",
+          "2026-12-21T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-22&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-22",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-22T09:00:00+00:00",
+          "2026-12-22T09:30:00+00:00",
+          "2026-12-22T10:00:00+00:00",
+          "2026-12-22T10:30:00+00:00",
+          "2026-12-22T11:00:00+00:00",
+          "2026-12-22T11:30:00+00:00",
+          "2026-12-22T12:00:00+00:00",
+          "2026-12-22T12:30:00+00:00",
+          "2026-12-22T13:00:00+00:00",
+          "2026-12-22T13:30:00+00:00",
+          "2026-12-22T14:00:00+00:00",
+          "2026-12-22T14:30:00+00:00",
+          "2026-12-22T15:00:00+00:00",
+          "2026-12-22T15:30:00+00:00",
+          "2026-12-22T16:00:00+00:00",
+          "2026-12-22T16:30:00+00:00",
+          "2026-12-22T17:00:00+00:00",
+          "2026-12-22T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-23&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-23",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-23T09:00:00+00:00",
+          "2026-12-23T09:30:00+00:00",
+          "2026-12-23T10:00:00+00:00",
+          "2026-12-23T10:30:00+00:00",
+          "2026-12-23T11:00:00+00:00",
+          "2026-12-23T11:30:00+00:00",
+          "2026-12-23T12:00:00+00:00",
+          "2026-12-23T12:30:00+00:00",
+          "2026-12-23T13:00:00+00:00",
+          "2026-12-23T13:30:00+00:00",
+          "2026-12-23T14:00:00+00:00",
+          "2026-12-23T14:30:00+00:00",
+          "2026-12-23T15:00:00+00:00",
+          "2026-12-23T15:30:00+00:00",
+          "2026-12-23T16:00:00+00:00",
+          "2026-12-23T16:30:00+00:00",
+          "2026-12-23T17:00:00+00:00",
+          "2026-12-23T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-24&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-24",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-24T09:00:00+00:00",
+          "2026-12-24T09:30:00+00:00",
+          "2026-12-24T10:00:00+00:00",
+          "2026-12-24T10:30:00+00:00",
+          "2026-12-24T11:00:00+00:00",
+          "2026-12-24T11:30:00+00:00",
+          "2026-12-24T12:00:00+00:00",
+          "2026-12-24T12:30:00+00:00",
+          "2026-12-24T13:00:00+00:00",
+          "2026-12-24T13:30:00+00:00",
+          "2026-12-24T14:00:00+00:00",
+          "2026-12-24T14:30:00+00:00",
+          "2026-12-24T15:00:00+00:00",
+          "2026-12-24T15:30:00+00:00",
+          "2026-12-24T16:00:00+00:00",
+          "2026-12-24T16:30:00+00:00",
+          "2026-12-24T17:00:00+00:00",
+          "2026-12-24T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-25&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-25",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-25T09:00:00+00:00",
+          "2026-12-25T09:30:00+00:00",
+          "2026-12-25T10:00:00+00:00",
+          "2026-12-25T10:30:00+00:00",
+          "2026-12-25T11:00:00+00:00",
+          "2026-12-25T11:30:00+00:00",
+          "2026-12-25T12:00:00+00:00",
+          "2026-12-25T12:30:00+00:00",
+          "2026-12-25T13:00:00+00:00",
+          "2026-12-25T13:30:00+00:00",
+          "2026-12-25T14:00:00+00:00",
+          "2026-12-25T14:30:00+00:00",
+          "2026-12-25T15:00:00+00:00",
+          "2026-12-25T15:30:00+00:00",
+          "2026-12-25T16:00:00+00:00",
+          "2026-12-25T16:30:00+00:00",
+          "2026-12-25T17:00:00+00:00",
+          "2026-12-25T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-26&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-26",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-26T10:00:00+00:00",
+          "2026-12-26T10:30:00+00:00",
+          "2026-12-26T11:00:00+00:00",
+          "2026-12-26T11:30:00+00:00",
+          "2026-12-26T12:00:00+00:00",
+          "2026-12-26T12:30:00+00:00",
+          "2026-12-26T13:00:00+00:00",
+          "2026-12-26T13:30:00+00:00",
+          "2026-12-26T14:00:00+00:00",
+          "2026-12-26T14:30:00+00:00",
+          "2026-12-26T15:00:00+00:00",
+          "2026-12-26T15:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-27&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-27",
+        "duration_minutes": 30,
+        "slots": []
+      }
+    },
+    "GET /employees/1/availability?date=2026-12-28&service_id=1": {
+      "status": 200,
+      "body": {
+        "employee_id": 1,
+        "service_id": 1,
+        "date": "2026-12-28",
+        "duration_minutes": 30,
+        "slots": [
+          "2026-12-28T09:00:00+00:00",
+          "2026-12-28T09:30:00+00:00",
+          "2026-12-28T10:00:00+00:00",
+          "2026-12-28T10:30:00+00:00",
+          "2026-12-28T11:00:00+00:00",
+          "2026-12-28T11:30:00+00:00",
+          "2026-12-28T12:00:00+00:00",
+          "2026-12-28T12:30:00+00:00",
+          "2026-12-28T13:00:00+00:00",
+          "2026-12-28T13:30:00+00:00",
+          "2026-12-28T14:00:00+00:00",
+          "2026-12-28T14:30:00+00:00",
+          "2026-12-28T15:00:00+00:00",
+          "2026-12-28T15:30:00+00:00",
+          "2026-12-28T16:00:00+00:00",
+          "2026-12-28T16:30:00+00:00",
+          "2026-12-28T17:00:00+00:00",
+          "2026-12-28T17:30:00+00:00"
+        ]
+      }
+    },
+    "GET /employees/3": {
+      "status": 200,
+      "body": {
+        "id": 3,
+        "name": "Leila Hassan",
+        "slug": "leila-hassan",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 4,
+            "title": "Deep Conditioning",
+            "slug": "deep-conditioning",
+            "duration_minutes": 45,
+            "price_cents": 4000,
+            "price_formatted": "40.00"
+          },
+          {
+            "id": 5,
+            "title": "Full Hair Treatment",
+            "slug": "full-hair-treatment",
+            "duration_minutes": 120,
+            "price_cents": 12000,
+            "price_formatted": "120.00"
+          },
+          {
+            "id": 2,
+            "title": "Hair Coloring",
+            "slug": "hair-coloring",
+            "duration_minutes": 90,
+            "price_cents": 8000,
+            "price_formatted": "80.00"
+          },
+          {
+            "id": 1,
+            "title": "Haircut",
+            "slug": "haircut",
+            "duration_minutes": 30,
+            "price_cents": 2500,
+            "price_formatted": "25.00"
+          }
+        ]
+      }
+    },
+    "GET /services/2": {
+      "status": 200,
+      "body": {
+        "id": 2,
+        "title": "Hair Coloring",
+        "slug": "hair-coloring",
+        "duration_minutes": 90,
+        "price_cents": 8000,
+        "price_formatted": "80.00",
+        "employees": [
+          {
+            "id": 1,
+            "name": "Sarah Johnson",
+            "slug": "sarah-johnson",
+            "profile_photo_url": null
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "slug": "leila-hassan",
+            "profile_photo_url": null
+          }
+        ]
+      }
+    },
+    "GET /employees?service_id=2": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /services/3": {
+      "status": 200,
+      "body": {
+        "id": 3,
+        "title": "Beard Trim",
+        "slug": "beard-trim",
+        "duration_minutes": 20,
+        "price_cents": 1500,
+        "price_formatted": "15.00",
+        "employees": [
+          {
+            "id": 1,
+            "name": "Sarah Johnson",
+            "slug": "sarah-johnson",
+            "profile_photo_url": null
+          },
+          {
+            "id": 2,
+            "name": "James Carter",
+            "slug": "james-carter",
+            "profile_photo_url": null
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "slug": "leila-hassan",
+            "profile_photo_url": null
+          }
+        ]
+      }
+    },
+    "GET /employees?service_id=3": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "James Carter",
+          "slug": "james-carter",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /employees/2": {
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "James Carter",
+        "slug": "james-carter",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 5,
+            "title": "Full Hair Treatment",
+            "slug": "full-hair-treatment",
+            "duration_minutes": 120,
+            "price_cents": 12000,
+            "price_formatted": "120.00"
+          }
+        ]
+      }
+    },
+    "GET /services/4": {
+      "status": 200,
+      "body": {
+        "id": 4,
+        "title": "Deep Conditioning",
+        "slug": "deep-conditioning",
+        "duration_minutes": 45,
+        "price_cents": 4000,
+        "price_formatted": "40.00",
+        "employees": [
+          {
+            "id": 1,
+            "name": "Sarah Johnson",
+            "slug": "sarah-johnson",
+            "profile_photo_url": null
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "slug": "leila-hassan",
+            "profile_photo_url": null
+          }
+        ]
+      }
+    },
+    "GET /employees?service_id=4": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /services/5": {
+      "status": 200,
+      "body": {
+        "id": 5,
+        "title": "Full Hair Treatment",
+        "slug": "full-hair-treatment",
+        "duration_minutes": 120,
+        "price_cents": 12000,
+        "price_formatted": "120.00",
+        "employees": [
+          {
+            "id": 2,
+            "name": "James Carter",
+            "slug": "james-carter",
+            "profile_photo_url": null
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "slug": "leila-hassan",
+            "profile_photo_url": null
+          }
+        ]
+      }
+    },
+    "GET /employees?service_id=5": {
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "name": "James Carter",
+          "slug": "james-carter",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "POST /appointments": {
+      "status": 201,
+      "body": {
+        "uuid": "87da5527-2a39-4cb5-987c-7fd497b30612",
+        "status": "pending",
+        "name": "Demo Guest",
+        "email": "guest@example.com",
+        "starts_at": "2026-12-16T09:20:00+00:00",
+        "ends_at": "2026-12-16T09:50:00+00:00",
+        "canceled_at": null,
+        "rescheduled_at": null,
+        "employee": {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null
+        },
+        "service": {
+          "id": 1,
+          "title": "Haircut",
+          "slug": "haircut",
+          "duration_minutes": 30,
+          "price_cents": 2500,
+          "price_formatted": "25.00"
+        }
+      }
+    },
+    "GET /appointments/87da5527-2a39-4cb5-987c-7fd497b30612?email=guest%40example.com": {
+      "status": 200,
+      "body": {
+        "uuid": "87da5527-2a39-4cb5-987c-7fd497b30612",
+        "status": "pending",
+        "name": "Demo Guest",
+        "email": "guest@example.com",
+        "starts_at": "2026-12-16T09:20:00+00:00",
+        "ends_at": "2026-12-16T09:50:00+00:00",
+        "canceled_at": null,
+        "rescheduled_at": null,
+        "employee": {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null
+        },
+        "service": {
+          "id": 1,
+          "title": "Haircut",
+          "slug": "haircut",
+          "duration_minutes": 30,
+          "price_cents": 2500,
+          "price_formatted": "25.00"
+        }
+      }
+    },
+    "POST /auth/login #customer": {
+      "status": 200,
+      "body": {
+        "user": {
+          "id": 2,
+          "name": "Demo Customer",
+          "email": "customer@demo.com",
+          "is_admin": false
+        },
+        "token": "fixture-customer-session"
+      }
+    },
+    "GET /auth/me": {
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "Demo Customer",
+        "email": "customer@demo.com",
+        "is_admin": false
+      }
+    },
+    "GET /my/appointments?page=1": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "uuid": "776aa1ae-5b36-4727-9c9b-fbe8dcd62886",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-21T16:00:00+00:00",
+            "ends_at": "2026-12-21T16:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "b68b2b47-fbaf-4305-bc00-70a498a62bea",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-17T13:00:00+00:00",
+            "ends_at": "2026-12-17T13:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "8b5a964d-e99d-4c09-acf7-63397dcc9220",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-16T09:00:00+00:00",
+            "ends_at": "2026-12-16T09:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "2eb2416b-ecfb-468b-a720-0f896b3ec851",
+            "status": "canceled",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-09T15:00:00+00:00",
+            "ends_at": "2026-12-09T15:30:00+00:00",
+            "canceled_at": "2026-12-08T15:00:00+00:00",
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "c23efcb2-eb55-49fe-8530-3b0ea0e041f4",
+            "status": "completed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-07T10:00:00+00:00",
+            "ends_at": "2026-12-07T10:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://127.0.0.1:8010/api/v1/my/appointments?page=1",
+          "last": "http://127.0.0.1:8010/api/v1/my/appointments?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "page": null,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8010/api/v1/my/appointments?page=1",
+              "label": "1",
+              "page": 1,
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "page": null,
+              "active": false
+            }
+          ],
+          "path": "http://127.0.0.1:8010/api/v1/my/appointments",
+          "per_page": 15,
+          "to": 5,
+          "total": 5
+        }
+      }
+    },
+    "POST /auth/login #admin": {
+      "status": 200,
+      "body": {
+        "user": {
+          "id": 1,
+          "name": "Admin",
+          "email": "admin@demo.com",
+          "is_admin": true
+        },
+        "token": "fixture-admin-session"
+      }
+    },
+    "GET /admin/stats": {
+      "status": 200,
+      "body": {
+        "today_count": 0,
+        "this_week_count": 9,
+        "this_week_revenue_cents": 2500,
+        "pending_count": 7,
+        "busiest_employees_this_month": [
+          {
+            "id": 1,
+            "name": "Sarah Johnson",
+            "appointment_count": 8
+          },
+          {
+            "id": 3,
+            "name": "Leila Hassan",
+            "appointment_count": 7
+          },
+          {
+            "id": 2,
+            "name": "James Carter",
+            "appointment_count": 6
+          }
+        ]
+      }
+    },
+    "GET /admin/appointments?page=1": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "uuid": "e76cd753-45a9-4d92-afc9-b22e8fe76021",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-23T14:00:00+00:00",
+            "ends_at": "2026-12-23T16:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "e2b32e33-0349-427e-a7c7-fcc0793167d2",
+            "status": "canceled",
+            "name": "Nour Said",
+            "email": "nour@example.com",
+            "starts_at": "2026-12-22T12:00:00+00:00",
+            "ends_at": "2026-12-22T13:30:00+00:00",
+            "canceled_at": "2026-12-21T12:00:00+00:00",
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            }
+          },
+          {
+            "uuid": "4f0b882f-1d61-4641-869d-c0d144807d0f",
+            "status": "pending",
+            "name": "Daniel Brooks",
+            "email": "daniel@example.com",
+            "starts_at": "2026-12-22T10:00:00+00:00",
+            "ends_at": "2026-12-22T12:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "776aa1ae-5b36-4727-9c9b-fbe8dcd62886",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-21T16:00:00+00:00",
+            "ends_at": "2026-12-21T16:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "ee642323-6f7e-4075-89f0-8f89593446bb",
+            "status": "pending",
+            "name": "Omar Farouk",
+            "email": "omar@example.com",
+            "starts_at": "2026-12-21T11:00:00+00:00",
+            "ends_at": "2026-12-21T11:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "f3512361-f01c-4a1e-b1b3-82d2fb884f4c",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-18T15:00:00+00:00",
+            "ends_at": "2026-12-18T15:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "bfc34b93-6f58-43d9-aa93-432fada24db0",
+            "status": "confirmed",
+            "name": "Nour Said",
+            "email": "nour@example.com",
+            "starts_at": "2026-12-18T09:00:00+00:00",
+            "ends_at": "2026-12-18T11:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "b68b2b47-fbaf-4305-bc00-70a498a62bea",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-17T13:00:00+00:00",
+            "ends_at": "2026-12-17T13:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "775cbde0-ff23-4237-8111-f87c8b1d23c5",
+            "status": "pending",
+            "name": "Mona Adel",
+            "email": "mona@example.com",
+            "starts_at": "2026-12-17T10:00:00+00:00",
+            "ends_at": "2026-12-17T10:45:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            }
+          },
+          {
+            "uuid": "1890a806-16f0-442d-914e-b0cae9a5ca20",
+            "status": "confirmed",
+            "name": "Omar Farouk",
+            "email": "omar@example.com",
+            "starts_at": "2026-12-16T14:00:00+00:00",
+            "ends_at": "2026-12-16T14:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "58d86861-a643-4b9b-b934-848915603f9b",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-16T11:00:00+00:00",
+            "ends_at": "2026-12-16T13:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "87da5527-2a39-4cb5-987c-7fd497b30612",
+            "status": "pending",
+            "name": "Demo Guest",
+            "email": "guest@example.com",
+            "starts_at": "2026-12-16T09:20:00+00:00",
+            "ends_at": "2026-12-16T09:50:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "8b5a964d-e99d-4c09-acf7-63397dcc9220",
+            "status": "confirmed",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-16T09:00:00+00:00",
+            "ends_at": "2026-12-16T09:20:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            }
+          },
+          {
+            "uuid": "a9a02a70-246b-4022-909c-9e2b207ab05d",
+            "status": "completed",
+            "name": "Daniel Brooks",
+            "email": "daniel@example.com",
+            "starts_at": "2026-12-14T16:00:00+00:00",
+            "ends_at": "2026-12-14T16:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "0f0518f3-75f2-4a28-99d8-6af9758b5548",
+            "status": "completed",
+            "name": "Mona Adel",
+            "email": "mona@example.com",
+            "starts_at": "2026-12-11T10:00:00+00:00",
+            "ends_at": "2026-12-11T10:45:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            }
+          },
+          {
+            "uuid": "b6205786-6ce4-40d8-96a1-9f16079a9ddb",
+            "status": "completed",
+            "name": "Omar Farouk",
+            "email": "omar@example.com",
+            "starts_at": "2026-12-10T12:00:00+00:00",
+            "ends_at": "2026-12-10T14:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "2eb2416b-ecfb-468b-a720-0f896b3ec851",
+            "status": "canceled",
+            "name": "Demo Customer",
+            "email": "customer@demo.com",
+            "starts_at": "2026-12-09T15:00:00+00:00",
+            "ends_at": "2026-12-09T15:30:00+00:00",
+            "canceled_at": "2026-12-08T15:00:00+00:00",
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "ce0320c9-063b-440c-89d1-2877dac186f3",
+            "status": "completed",
+            "name": "Nour Said",
+            "email": "nour@example.com",
+            "starts_at": "2026-12-09T09:00:00+00:00",
+            "ends_at": "2026-12-09T09:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "02042c9a-1970-4207-b5b4-9abac6cb0189",
+            "status": "no_show",
+            "name": "Daniel Brooks",
+            "email": "daniel@example.com",
+            "starts_at": "2026-12-08T11:00:00+00:00",
+            "ends_at": "2026-12-08T13:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "49658112-0576-4a98-acf8-4de0cf4fbe20",
+            "status": "completed",
+            "name": "Mona Adel",
+            "email": "mona@example.com",
+            "starts_at": "2026-12-07T14:00:00+00:00",
+            "ends_at": "2026-12-07T16:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://127.0.0.1:8010/api/v1/admin/appointments?page=1",
+          "last": "http://127.0.0.1:8010/api/v1/admin/appointments?page=2",
+          "prev": null,
+          "next": "http://127.0.0.1:8010/api/v1/admin/appointments?page=2"
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 2,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "page": null,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8010/api/v1/admin/appointments?page=1",
+              "label": "1",
+              "page": 1,
+              "active": true
+            },
+            {
+              "url": "http://127.0.0.1:8010/api/v1/admin/appointments?page=2",
+              "label": "2",
+              "page": 2,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8010/api/v1/admin/appointments?page=2",
+              "label": "Next &raquo;",
+              "page": 2,
+              "active": false
+            }
+          ],
+          "path": "http://127.0.0.1:8010/api/v1/admin/appointments",
+          "per_page": 20,
+          "to": 20,
+          "total": 21
+        }
+      }
+    },
+    "GET /admin/appointments?page=1&status=pending": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "uuid": "e76cd753-45a9-4d92-afc9-b22e8fe76021",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-23T14:00:00+00:00",
+            "ends_at": "2026-12-23T16:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "4f0b882f-1d61-4641-869d-c0d144807d0f",
+            "status": "pending",
+            "name": "Daniel Brooks",
+            "email": "daniel@example.com",
+            "starts_at": "2026-12-22T10:00:00+00:00",
+            "ends_at": "2026-12-22T12:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "ee642323-6f7e-4075-89f0-8f89593446bb",
+            "status": "pending",
+            "name": "Omar Farouk",
+            "email": "omar@example.com",
+            "starts_at": "2026-12-21T11:00:00+00:00",
+            "ends_at": "2026-12-21T11:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "f3512361-f01c-4a1e-b1b3-82d2fb884f4c",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-18T15:00:00+00:00",
+            "ends_at": "2026-12-18T15:30:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          },
+          {
+            "uuid": "775cbde0-ff23-4237-8111-f87c8b1d23c5",
+            "status": "pending",
+            "name": "Mona Adel",
+            "email": "mona@example.com",
+            "starts_at": "2026-12-17T10:00:00+00:00",
+            "ends_at": "2026-12-17T10:45:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 3,
+              "name": "Leila Hassan",
+              "slug": "leila-hassan",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            }
+          },
+          {
+            "uuid": "58d86861-a643-4b9b-b934-848915603f9b",
+            "status": "pending",
+            "name": "Emma Clarke",
+            "email": "emma@example.com",
+            "starts_at": "2026-12-16T11:00:00+00:00",
+            "ends_at": "2026-12-16T13:00:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 2,
+              "name": "James Carter",
+              "slug": "james-carter",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          },
+          {
+            "uuid": "87da5527-2a39-4cb5-987c-7fd497b30612",
+            "status": "pending",
+            "name": "Demo Guest",
+            "email": "guest@example.com",
+            "starts_at": "2026-12-16T09:20:00+00:00",
+            "ends_at": "2026-12-16T09:50:00+00:00",
+            "canceled_at": null,
+            "rescheduled_at": null,
+            "employee": {
+              "id": 1,
+              "name": "Sarah Johnson",
+              "slug": "sarah-johnson",
+              "profile_photo_url": null
+            },
+            "service": {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          }
+        ],
+        "links": {
+          "first": "http://127.0.0.1:8010/api/v1/admin/appointments?page=1",
+          "last": "http://127.0.0.1:8010/api/v1/admin/appointments?page=1",
+          "prev": null,
+          "next": null
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 1,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "page": null,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8010/api/v1/admin/appointments?page=1",
+              "label": "1",
+              "page": 1,
+              "active": true
+            },
+            {
+              "url": null,
+              "label": "Next &raquo;",
+              "page": null,
+              "active": false
+            }
+          ],
+          "path": "http://127.0.0.1:8010/api/v1/admin/appointments",
+          "per_page": 20,
+          "to": 7,
+          "total": 7
+        }
+      }
+    },
+    "GET /admin/employees": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "Sarah Johnson",
+          "slug": "sarah-johnson",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "James Carter",
+          "slug": "james-carter",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Leila Hassan",
+          "slug": "leila-hassan",
+          "profile_photo_url": null,
+          "services": [
+            {
+              "id": 3,
+              "title": "Beard Trim",
+              "slug": "beard-trim",
+              "duration_minutes": 20,
+              "price_cents": 1500,
+              "price_formatted": "15.00"
+            },
+            {
+              "id": 4,
+              "title": "Deep Conditioning",
+              "slug": "deep-conditioning",
+              "duration_minutes": 45,
+              "price_cents": 4000,
+              "price_formatted": "40.00"
+            },
+            {
+              "id": 5,
+              "title": "Full Hair Treatment",
+              "slug": "full-hair-treatment",
+              "duration_minutes": 120,
+              "price_cents": 12000,
+              "price_formatted": "120.00"
+            },
+            {
+              "id": 2,
+              "title": "Hair Coloring",
+              "slug": "hair-coloring",
+              "duration_minutes": 90,
+              "price_cents": 8000,
+              "price_formatted": "80.00"
+            },
+            {
+              "id": 1,
+              "title": "Haircut",
+              "slug": "haircut",
+              "duration_minutes": 30,
+              "price_cents": 2500,
+              "price_formatted": "25.00"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /admin/services": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "title": "Haircut",
+          "slug": "haircut",
+          "duration_minutes": 30,
+          "price_cents": 2500,
+          "price_formatted": "25.00"
+        },
+        {
+          "id": 2,
+          "title": "Hair Coloring",
+          "slug": "hair-coloring",
+          "duration_minutes": 90,
+          "price_cents": 8000,
+          "price_formatted": "80.00"
+        },
+        {
+          "id": 3,
+          "title": "Beard Trim",
+          "slug": "beard-trim",
+          "duration_minutes": 20,
+          "price_cents": 1500,
+          "price_formatted": "15.00"
+        },
+        {
+          "id": 4,
+          "title": "Deep Conditioning",
+          "slug": "deep-conditioning",
+          "duration_minutes": 45,
+          "price_cents": 4000,
+          "price_formatted": "40.00"
+        },
+        {
+          "id": 5,
+          "title": "Full Hair Treatment",
+          "slug": "full-hair-treatment",
+          "duration_minutes": 120,
+          "price_cents": 12000,
+          "price_formatted": "120.00"
+        }
+      ]
+    },
+    "GET /admin/employees/1": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "Sarah Johnson",
+        "slug": "sarah-johnson",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 4,
+            "title": "Deep Conditioning",
+            "slug": "deep-conditioning",
+            "duration_minutes": 45,
+            "price_cents": 4000,
+            "price_formatted": "40.00"
+          },
+          {
+            "id": 2,
+            "title": "Hair Coloring",
+            "slug": "hair-coloring",
+            "duration_minutes": 90,
+            "price_cents": 8000,
+            "price_formatted": "80.00"
+          },
+          {
+            "id": 1,
+            "title": "Haircut",
+            "slug": "haircut",
+            "duration_minutes": 30,
+            "price_cents": 2500,
+            "price_formatted": "25.00"
+          }
+        ]
+      }
+    },
+    "GET /admin/employees/1/schedules": {
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "period_starts": "2026-11-15",
+          "period_ends": "2027-12-15",
+          "days": {
+            "monday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "tuesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "wednesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "thursday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "friday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "saturday": {
+              "starts_at": "10:00",
+              "ends_at": "16:00"
+            },
+            "sunday": null
+          }
+        }
+      ]
+    },
+    "GET /admin/employees/1/exclusions": {
+      "status": 200,
+      "body": []
+    },
+    "GET /admin/employees/2": {
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "James Carter",
+        "slug": "james-carter",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 5,
+            "title": "Full Hair Treatment",
+            "slug": "full-hair-treatment",
+            "duration_minutes": 120,
+            "price_cents": 12000,
+            "price_formatted": "120.00"
+          }
+        ]
+      }
+    },
+    "GET /admin/employees/2/schedules": {
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "period_starts": "2026-11-15",
+          "period_ends": "2027-12-15",
+          "days": {
+            "monday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "tuesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "wednesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "thursday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "friday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "saturday": {
+              "starts_at": "10:00",
+              "ends_at": "16:00"
+            },
+            "sunday": null
+          }
+        }
+      ]
+    },
+    "GET /admin/employees/2/exclusions": {
+      "status": 200,
+      "body": []
+    },
+    "GET /admin/employees/3": {
+      "status": 200,
+      "body": {
+        "id": 3,
+        "name": "Leila Hassan",
+        "slug": "leila-hassan",
+        "profile_photo_url": null,
+        "services": [
+          {
+            "id": 3,
+            "title": "Beard Trim",
+            "slug": "beard-trim",
+            "duration_minutes": 20,
+            "price_cents": 1500,
+            "price_formatted": "15.00"
+          },
+          {
+            "id": 4,
+            "title": "Deep Conditioning",
+            "slug": "deep-conditioning",
+            "duration_minutes": 45,
+            "price_cents": 4000,
+            "price_formatted": "40.00"
+          },
+          {
+            "id": 5,
+            "title": "Full Hair Treatment",
+            "slug": "full-hair-treatment",
+            "duration_minutes": 120,
+            "price_cents": 12000,
+            "price_formatted": "120.00"
+          },
+          {
+            "id": 2,
+            "title": "Hair Coloring",
+            "slug": "hair-coloring",
+            "duration_minutes": 90,
+            "price_cents": 8000,
+            "price_formatted": "80.00"
+          },
+          {
+            "id": 1,
+            "title": "Haircut",
+            "slug": "haircut",
+            "duration_minutes": 30,
+            "price_cents": 2500,
+            "price_formatted": "25.00"
+          }
+        ]
+      }
+    },
+    "GET /admin/employees/3/schedules": {
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "period_starts": "2026-11-15",
+          "period_ends": "2027-12-15",
+          "days": {
+            "monday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "tuesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "wednesday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "thursday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "friday": {
+              "starts_at": "09:00",
+              "ends_at": "18:00"
+            },
+            "saturday": {
+              "starts_at": "10:00",
+              "ends_at": "16:00"
+            },
+            "sunday": null
+          }
+        }
+      ]
+    },
+    "GET /admin/employees/3/exclusions": {
+      "status": 200,
+      "body": []
+    },
+    "POST /auth/logout": {
+      "status": 200,
+      "body": {
+        "message": "Logged out successfully."
+      }
+    }
+  }
+}
