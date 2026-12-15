@@ -91,6 +91,11 @@ async function openPage(browser, viewport, colorScheme = 'light') {
   return { context, page };
 }
 
+/** The Book button on each service card. The header nav also has a "Book" link (to /), so look only inside <main>. */
+function serviceBookLinks(page) {
+  return page.locator('main').getByRole('link', { name: 'Book', exact: true });
+}
+
 async function shot(page, name) {
   const file = join(OUT_DIR, `${name}.png`);
   await page.screenshot({ path: file, fullPage: true });
@@ -111,10 +116,10 @@ async function bookingFlow(browser) {
 
   await page.goto(`${ORIGIN}/`);
   await page.getByRole('heading', { name: 'Book an appointment' }).waitFor();
-  await page.getByRole('link', { name: 'Book' }).first().waitFor();
+  await serviceBookLinks(page).first().waitFor();
   await shot(page, '01-services');
 
-  await page.getByRole('link', { name: 'Book' }).first().click();
+  await serviceBookLinks(page).first().click();
   await page.getByRole('heading', { name: /Who would you like for/ }).waitFor();
   await shot(page, '02-choose-person');
 
@@ -179,7 +184,7 @@ async function adminFlow(browser) {
 async function mobileAndDark(browser) {
   const mobile = await openPage(browser, VIEWPORTS.mobile);
   await mobile.page.goto(`${ORIGIN}/`);
-  await mobile.page.getByRole('link', { name: 'Book' }).first().waitFor();
+  await serviceBookLinks(mobile.page).first().waitFor();
   await shot(mobile.page, 'mobile-01-services');
   await mobile.page.goto(`${ORIGIN}/book/1/1`);
   await mobile.page.getByRole('heading', { name: '1. Pick a time' }).waitFor();
