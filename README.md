@@ -39,6 +39,16 @@ Angular 20 web app for Schedula, an appointment booking platform. Customers book
 | Styling | One mobile-first stylesheet; light and dark follow the system setting. |
 | Code quality | ESLint with Angular and template accessibility rules, Prettier formatting; both run in CI. |
 
+```mermaid
+flowchart LR
+    pages["Pages<br/>features/*, lazy"] --> svc["BookingService · AdminService · AuthService"]
+    pages --> shared["shared/<br/>slot picker, pipes, error mapping"]
+    svc --> api["ApiService<br/>only class using HttpClient"]
+    api --> ic["interceptors<br/>token, 401"]
+    ic --> be["schedula-api<br/>Laravel 12"]
+    guards["route guards"] -.-> pages
+```
+
 Pages call feature services (`BookingService`, `AdminService`, `AuthService`), which call one `ApiService`; only that class touches `HttpClient`. Folder layout, how the parts talk to each other and the patterns used: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
@@ -69,7 +79,19 @@ Opens on `http://localhost:4200` and talks to the API at `http://localhost:8000/
 
 ## Tests
 
-31 unit tests in 7 suites, all passing: auth session, interceptors, guards, error mapping, time formatting, safe redirects, the slot picker, the booking page (including the "slot taken meanwhile" answer) and the app shell. CI runs lint, the format check, the tests and a production build on every push and pull request.
+75 unit tests in 10 files, all passing (measured 2026-12-15):
+
+- **API contract:** each of the 32 calls the app makes is checked against the routes `schedula-api` has, method, path and query, so a renamed endpoint fails in CI and not in a user's browser.
+- **Pages:** booking (including the "slot taken meanwhile" answer), my appointments (cancel, move, paging), admin appointments (filters, status changes, a refused change puts the row back).
+- **Core:** auth session, guards, interceptors, error mapping, time formatting, safe redirects, the slot picker and the app shell.
+
+Line coverage is 51 %: every service, guard and interceptor is at 100 %, and the admin employees, hours and services pages have no tests yet. CI runs lint, the format check, the tests and a production build on every push and pull request. Numbers, charts and coverage per area: [`docs/TESTS.md`](docs/TESTS.md).
+
+![75 of 75 unit tests passed](docs/screenshots/tests.png)
+
+The production build puts every page in its own chunk; the first load is 319.98 kB raw and 91.81 kB compressed. Screenshots of the pages themselves aren't here yet: they need a browser opened on the app running locally, which the environment these docs were made in doesn't allow. The build and test captures are real runs.
+
+![Lint and format check clean, production build output](docs/screenshots/build.png)
 
 ---
 
@@ -95,7 +117,7 @@ The production build calls the API at `/api/v1` on its own domain, so the app an
 | Admin dashboard | ✅ Done |
 | Admin: appointments, employees, services, working hours | ✅ Done |
 | Responsive / mobile layout, dark mode | ✅ Done |
-| Unit tests + CI | ✅ Done |
+| Unit tests + CI (75 tests, API contract check) | ✅ Done |
 | Production deployment | ⏳ Pending |
 
 ---
@@ -137,5 +159,8 @@ The production build calls the API at `/api/v1` on its own domain, so the app an
 
 | File | What it covers |
 |------|---------------|
+| [`docs/USER-STORIES.md`](docs/USER-STORIES.md) | What guests, customers and admins can do, with acceptance criteria |
+| [`docs/FLOWS.md`](docs/FLOWS.md) | 7 Mermaid diagrams: booking, the request pipeline, guards, sign in, cancel and move, admin status changes, working hours |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Folder structure, how the parts talk, patterns, routing |
+| [`docs/TESTS.md`](docs/TESTS.md) | Measured test counts, coverage and bundle size per page, with charts |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phase-by-phase plan to production |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Folder structure, routing, state, API layer |
