@@ -52,10 +52,15 @@ describe('HTTP interceptors', () => {
   it('ends the session and goes to sign in when the token is rejected', () => {
     const navigate = jest.spyOn(router, 'navigate').mockResolvedValue(true);
     http.get(`${api}/my/appointments`).subscribe({ error: () => undefined });
-    backend.expectOne(`${api}/my/appointments`).flush({}, { status: 401, statusText: 'Unauthorized' });
+    backend
+      .expectOne(`${api}/my/appointments`)
+      .flush({}, { status: 401, statusText: 'Unauthorized' });
 
     expect(TestBed.inject(AuthService).isAuthenticated()).toBe(false);
-    expect(navigate).toHaveBeenCalledWith(['/login'], expect.objectContaining({ queryParams: expect.any(Object) }));
+    expect(navigate).toHaveBeenCalledWith(
+      ['/login'],
+      expect.objectContaining({ queryParams: expect.any(Object) }),
+    );
   });
 
   it('leaves a failed login attempt to the login page', () => {

@@ -18,6 +18,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint (ESLint with Angular and accessibility rules)
+        run: npm run lint
+      - name: Format check (Prettier)
+        run: npm run format:check
       - name: Unit tests
         run: npm run test:ci
       - name: Production build

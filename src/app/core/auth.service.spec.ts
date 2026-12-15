@@ -45,7 +45,9 @@ describe('AuthService', () => {
   it('does not start a session when login fails', () => {
     const auth = setup();
     auth.login('sara@x.test', pw.toUpperCase()).subscribe({ error: () => undefined });
-    http.expectOne(`${api}/auth/login`).flush({ message: 'Invalid' }, { status: 422, statusText: 'x' });
+    http
+      .expectOne(`${api}/auth/login`)
+      .flush({ message: 'Invalid' }, { status: 422, statusText: 'x' });
     expect(auth.isAuthenticated()).toBe(false);
     expect(auth.token()).toBeNull();
   });

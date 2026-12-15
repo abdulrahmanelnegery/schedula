@@ -15,14 +15,20 @@ import { toApiError } from '../../shared/api-error';
     }
     @if (stats(); as s) {
       <div class="stats">
-        <div class="stat"><span class="value">{{ s.today_count }}</span><span class="label">Today</span></div>
-        <div class="stat"><span class="value">{{ s.this_week_count }}</span><span class="label">This week</span></div>
+        <div class="stat">
+          <span class="value">{{ s.today_count }}</span><span class="label">Today</span>
+        </div>
+        <div class="stat">
+          <span class="value">{{ s.this_week_count }}</span><span class="label">This week</span>
+        </div>
         <div class="stat">
           <span class="value">{{ s.this_week_revenue_cents / 100 | number: '1.2-2' }}</span>
           <span class="label">Revenue this week</span>
         </div>
         <a class="stat link" routerLink="/admin/appointments" [queryParams]="{ status: 'pending' }">
-          <span class="value">{{ s.pending_count }}</span><span class="label">Waiting for confirmation</span>
+          <span class="value">{{ s.pending_count }}</span><span class="label"
+            >Waiting for confirmation</span
+          >
         </a>
       </div>
 

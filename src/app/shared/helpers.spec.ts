@@ -26,7 +26,9 @@ describe('toApiError', () => {
   });
 
   it('falls back to a status message when the body has none', () => {
-    expect(toApiError(new HttpErrorResponse({ status: 404, error: null })).message).toBe('Not found.');
+    expect(toApiError(new HttpErrorResponse({ status: 404, error: null })).message).toBe(
+      'Not found.',
+    );
     expect(toApiError(new Error('boom')).fields).toEqual({});
   });
 });

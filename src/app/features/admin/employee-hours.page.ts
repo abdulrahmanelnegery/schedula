@@ -6,7 +6,11 @@ import { AdminService, ScheduleInput } from '../../core/admin.service';
 import { Employee, Schedule, ScheduleExclusion, WEEK_DAYS, WeekDay } from '../../models';
 import { toApiError } from '../../shared/api-error';
 
-type DayDraft = { on: boolean; start: string; end: string };
+interface DayDraft {
+  on: boolean;
+  start: string;
+  end: string;
+}
 
 /** Working hours (schedules) and time off (exclusions) for one employee. */
 @Component({
@@ -26,7 +30,9 @@ type DayDraft = { on: boolean; start: string; end: string };
         <div class="schedule">
           <div class="row">
             <strong>{{ s.period_starts }} to {{ s.period_ends }}</strong>
-            <button class="btn danger small" type="button" (click)="deleteSchedule(s)">Delete</button>
+            <button class="btn danger small" type="button" (click)="deleteSchedule(s)">
+              Delete
+            </button>
           </div>
           <ul class="week">
             @for (day of days; track day) {
@@ -58,11 +64,23 @@ type DayDraft = { on: boolean; start: string; end: string };
                 <input type="checkbox" [name]="day + '-on'" [(ngModel)]="draft[day].on" />
                 {{ day }}
               </label>
-              <input type="time" [name]="day + '-start'" [(ngModel)]="draft[day].start" [disabled]="!draft[day].on" />
-              <input type="time" [name]="day + '-end'" [(ngModel)]="draft[day].end" [disabled]="!draft[day].on" />
+              <input
+                type="time"
+                [name]="day + '-start'"
+                [(ngModel)]="draft[day].start"
+                [disabled]="!draft[day].on"
+              />
+              <input
+                type="time"
+                [name]="day + '-end'"
+                [(ngModel)]="draft[day].end"
+                [disabled]="!draft[day].on"
+              />
             </div>
           }
-          <button class="btn primary" type="submit" [disabled]="!periodFrom || !periodTo">Save schedule</button>
+          <button class="btn primary" type="submit" [disabled]="!periodFrom || !periodTo">
+            Save schedule
+          </button>
         </form>
       </details>
     </section>
@@ -73,16 +91,22 @@ type DayDraft = { on: boolean; start: string; end: string };
         @for (x of exclusions(); track x.id) {
           <li class="row">
             <span>{{ x.starts_at }} → {{ x.ends_at }}</span>
-            <button class="btn danger small" type="button" (click)="deleteExclusion(x)">Remove</button>
+            <button class="btn danger small" type="button" (click)="deleteExclusion(x)">
+              Remove
+            </button>
           </li>
         } @empty {
           <li class="muted">No time off.</li>
         }
       </ul>
       <form (ngSubmit)="addExclusion()" class="grid-3">
-        <label>From <input type="datetime-local" name="xfrom" [(ngModel)]="offFrom" required /></label>
+        <label
+          >From <input type="datetime-local" name="xfrom" [(ngModel)]="offFrom" required
+        /></label>
         <label>To <input type="datetime-local" name="xto" [(ngModel)]="offTo" required /></label>
-        <button class="btn primary" type="submit" [disabled]="!offFrom || !offTo">Add time off</button>
+        <button class="btn primary" type="submit" [disabled]="!offFrom || !offTo">
+          Add time off
+        </button>
       </form>
     </section>
   `,
@@ -110,7 +134,11 @@ export class EmployeeHoursPage {
   constructor() {
     effect(() => {
       const id = this.employeeId();
-      forkJoin([this.admin.employee(id), this.admin.schedules(id), this.admin.exclusions(id)]).subscribe({
+      forkJoin([
+        this.admin.employee(id),
+        this.admin.schedules(id),
+        this.admin.exclusions(id),
+      ]).subscribe({
         next: ([employee, schedules, exclusions]) => {
           this.employee.set(employee);
           this.schedules.set(schedules);

@@ -22,7 +22,9 @@ describe('BookPage', () => {
     fixture.componentRef.setInput('empId', '3');
     fixture.componentRef.setInput('svcId', '7');
     fixture.detectChanges();
-    http.expectOne(`${api}/services/7`).flush({ id: 7, title: 'Haircut', duration_minutes: 30, price_formatted: '$25.00' });
+    http
+      .expectOne(`${api}/services/7`)
+      .flush({ id: 7, title: 'Haircut', duration_minutes: 30, price_formatted: '$25.00' });
     http.expectOne(`${api}/employees/3`).flush({ id: 3, name: 'Omar' });
     http.expectOne((r) => r.url === `${api}/employees/3/availability`).flush({ slots: [slot] });
     fixture.detectChanges();
@@ -31,7 +33,9 @@ describe('BookPage', () => {
   }
 
   function fill(el: HTMLElement, name: string, email: string): void {
-    const [nameInput, emailInput] = el.querySelectorAll('form input') as NodeListOf<HTMLInputElement>;
+    const [nameInput, emailInput] = el.querySelectorAll(
+      'form input',
+    ) as NodeListOf<HTMLInputElement>;
     nameInput.value = name;
     nameInput.dispatchEvent(new Event('input'));
     emailInput.value = email;
@@ -86,7 +90,10 @@ describe('BookPage', () => {
     (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     http
       .expectOne(`${api}/appointments`)
-      .flush({ message: 'The selected time slot is not available.' }, { status: 422, statusText: 'x' });
+      .flush(
+        { message: 'The selected time slot is not available.' },
+        { status: 422, statusText: 'x' },
+      );
     fixture.detectChanges();
     expect(el.querySelector('[role=alert]')?.textContent).toContain('not available');
   });

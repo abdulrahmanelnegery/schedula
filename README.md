@@ -37,8 +37,9 @@ Angular 20 web app for Schedula, an appointment booking platform. Customers book
 | Times | Slots are shown in the business's own time zone, read from the offset the API sends, so 09:00 reads 09:00 for every visitor. |
 | Double booking | The API refuses a taken slot (row lock + availability check). The booking page shows its answer if someone else took the time first. |
 | Styling | One mobile-first stylesheet; light and dark follow the system setting. |
+| Code quality | ESLint with Angular and template accessibility rules, Prettier formatting; both run in CI. |
 
-Folder layout and conventions: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Pages call feature services (`BookingService`, `AdminService`, `AuthService`), which call one `ApiService`; only that class touches `HttpClient`. Folder layout, how the parts talk to each other and the patterns used: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
@@ -61,12 +62,14 @@ Opens on `http://localhost:4200` and talks to the API at `http://localhost:8000/
 | `npm test` | Unit tests (Jest + jsdom, no browser needed) |
 | `npm run test:ci` | Tests with coverage, as CI runs them |
 | `npm run build` | Production build into `dist/schedula/browser` |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Prettier check (`npm run format` to fix) |
 
 ---
 
 ## Tests
 
-31 unit tests in 7 suites, all passing: auth session, interceptors, guards, error mapping, time formatting, safe redirects, the slot picker, the booking page (including the "slot taken meanwhile" answer) and the app shell. CI runs the tests and a production build on every push and pull request.
+31 unit tests in 7 suites, all passing: auth session, interceptors, guards, error mapping, time formatting, safe redirects, the slot picker, the booking page (including the "slot taken meanwhile" answer) and the app shell. CI runs lint, the format check, the tests and a production build on every push and pull request.
 
 ---
 
