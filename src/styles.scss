@@ -817,10 +817,16 @@ th {
 tbody tr:last-child td {
   border-bottom: 0;
 }
-td.status-cell select {
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.status-cell select {
+  width: auto;
   min-height: 2rem;
   padding: 0.2rem 0.4rem;
-  width: auto;
+  font-size: 0.85rem;
 }
 .pager {
   display: flex;

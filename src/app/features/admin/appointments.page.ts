@@ -17,7 +17,9 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
         <select name="status" [(ngModel)]="filterStatus" (ngModelChange)="load(1)">
           <option value="">All</option>
           @for (s of statuses; track s) {
-            <option [value]="s">{{ s.replace('_', ' ') }}</option>
+            <option [value]="s">
+              {{ (s.charAt(0).toUpperCase() + s.slice(1)).replace('_', ' ') }}
+            </option>
           }
         </select>
       </label>
@@ -75,7 +77,9 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
                       [disabled]="saving() === a.uuid"
                     >
                       @for (s of statuses; track s) {
-                        <option [value]="s">{{ s.replace('_', ' ') }}</option>
+                        <option [value]="s">
+                          {{ (s.charAt(0).toUpperCase() + s.slice(1)).replace('_', ' ') }}
+                        </option>
                       }
                     </select>
                   </div>
