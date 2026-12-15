@@ -101,6 +101,8 @@ The production build puts every page in its own chunk; the first load is 319.98 
 
 The production build calls the API at `/api/v1` on its own domain, so the app and the API sit behind one web server with no CORS. [`deploy/nginx.conf`](deploy/nginx.conf) is an example site: static files with a fallback to `index.html`, and `/api/` proxied to Laravel.
 
+---
+
 ## Screens
 
 Captured by Playwright from the real app (`e2e/screenshots.mjs`, run by the Page screenshots workflow) against recorded API responses from the seeded demo salon.
@@ -163,6 +165,8 @@ Dark mode and a phone:
 | Admin employees | `/admin/employees` |
 | Admin working hours | `/admin/employees/:id` |
 | Admin services | `/admin/services` |
+
+---
 
 ## Project Docs
 
