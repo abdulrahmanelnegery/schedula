@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AdminService } from '../../core/admin.service';
 import { Service } from '../../models';
 import { toApiError } from '../../shared/api-error';
+import { MoneyPipe } from '../../shared/money.pipe';
 
 @Component({
   selector: 'app-admin-services',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MoneyPipe],
   template: `
     <div class="page-head">
       <h1>Services</h1>
@@ -53,7 +54,7 @@ import { toApiError } from '../../shared/api-error';
             <tr>
               <td>{{ s.title }}</td>
               <td>{{ s.duration_minutes }}</td>
-              <td>{{ s.price_formatted }}</td>
+              <td>{{ s.price_cents | money }}</td>
               <td class="actions">
                 <button class="btn small" type="button" (click)="startEdit(s)">Edit</button>
                 <button class="btn danger small" type="button" (click)="remove(s)">Delete</button>

@@ -4,6 +4,8 @@
 
 Angular 20 web app for Schedula, an appointment booking platform. Customers book a service with the right person at a time that is really free; admins run the staff, services, working hours and bookings.
 
+**Identity:** plum and rose on warm paper, Fraunces for headings and Figtree for text (bundled through `@fontsource`, no font requests), a clock-face mark in `src/app/shared/brand.component.ts` and `public/favicon.svg`. Light and dark follow the system setting.
+
 **Stack:** Angular 20 (standalone components, signals, new control flow) · TypeScript 5 (strict) · SCSS · Jest
 
 **API:** [schedula-api](https://github.com/abdulrahmanelnegery/schedula-api) (Laravel 12, Sanctum)
@@ -101,28 +103,51 @@ The production build calls the API at `/api/v1` on its own domain, so the app an
 
 ---
 
-## Current Status
-
-| Area | Status |
-|------|--------|
-| Project scaffold (Angular 20, standalone) | ✅ Done |
-| HTTP layer + interceptors | ✅ Done |
-| Auth service + guards | ✅ Done |
-| Service listing page | ✅ Done |
-| Employee selection page | ✅ Done |
-| Availability picker + booking form | ✅ Done |
-| Booking confirmation + lookup | ✅ Done |
-| Login / register / password reset | ✅ Done |
-| My appointments, cancel, reschedule | ✅ Done |
-| Admin dashboard | ✅ Done |
-| Admin: appointments, employees, services, working hours | ✅ Done |
-| Responsive / mobile layout, dark mode | ✅ Done |
-| Unit tests + CI (75 tests, API contract check) | ✅ Done |
-| Production deployment | ⏳ Pending |
-
----
-
 ## Screens
+
+Captured by Playwright from the real app (`e2e/screenshots.mjs`, run by the Page screenshots workflow) against recorded API responses from the seeded demo salon.
+
+**Pick a service.** Price, length and who offers it.
+
+![Services](docs/screenshots/pages/01-services.png)
+
+**Choose who.**
+
+![Choose a person](docs/screenshots/pages/02-choose-person.png)
+
+**Pick a free time and fill in your details.**
+
+![Pick a time](docs/screenshots/pages/03-pick-a-time.png)
+
+**Booked, with a reference to find it later.**
+
+![Booked](docs/screenshots/pages/04-booked.png)
+
+**My appointments.**
+
+![My appointments](docs/screenshots/pages/05-my-appointments.png)
+
+**Admin:** dashboard, appointments, employees, working hours and services.
+
+![Admin dashboard](docs/screenshots/pages/06-admin-dashboard.png)
+
+![Admin appointments](docs/screenshots/pages/07-admin-appointments.png)
+
+![Admin employees](docs/screenshots/pages/08-admin-employees.png)
+
+![Working hours](docs/screenshots/pages/09-admin-working-hours.png)
+
+![Admin services](docs/screenshots/pages/10-admin-services.png)
+
+Dark mode and a phone:
+
+<p>
+  <img src="docs/screenshots/pages/dark-admin-dashboard.png" alt="Admin dashboard in dark mode" width="520">
+</p>
+<p>
+  <img src="docs/screenshots/pages/mobile-01-services.png" alt="Services on a phone" width="260">
+  <img src="docs/screenshots/pages/mobile-02-pick-a-time.png" alt="Picking a time on a phone" width="260">
+</p>
 
 | Screen | Route |
 |--------|-------|
@@ -143,18 +168,6 @@ The production build calls the API at `/api/v1` on its own domain, so the app an
 
 ---
 
-## Branching Strategy
-
-| Branch | Purpose |
-|--------|---------|
-| `master` | Production |
-| `staging` | Pre-production testing |
-| `develop` | Integration; feature branches merge here |
-| `feat/*`, `fix/*` | Features and fixes |
-| `hotfix/*` | Emergency fixes branched from `master` |
-
----
-
 ## Project Docs
 
 | File | What it covers |
@@ -163,4 +176,3 @@ The production build calls the API at `/api/v1` on its own domain, so the app an
 | [`docs/FLOWS.md`](docs/FLOWS.md) | 7 Mermaid diagrams: booking, the request pipeline, guards, sign in, cancel and move, admin status changes, working hours |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Folder structure, how the parts talk, patterns, routing |
 | [`docs/TESTS.md`](docs/TESTS.md) | Measured test counts, coverage and bundle size per page, with charts |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phase-by-phase plan to production |

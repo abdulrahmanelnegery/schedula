@@ -4,15 +4,17 @@ import { forkJoin } from 'rxjs';
 import { BookingService } from '../../core/booking.service';
 import { Employee, Service } from '../../models';
 import { toApiError } from '../../shared/api-error';
+import { initials } from '../../shared/initials';
+import { MoneyPipe } from '../../shared/money.pipe';
 
 @Component({
   selector: 'app-employee-select',
-  imports: [RouterLink],
+  imports: [RouterLink, MoneyPipe],
   template: `
     <a routerLink="/" class="back">← All services</a>
     @if (service(); as svc) {
       <h1>Who would you like for {{ svc.title }}?</h1>
-      <p class="muted">{{ svc.duration_minutes }} min · {{ svc.price_formatted }}</p>
+      <p class="muted">{{ svc.duration_minutes }} min · {{ svc.price_cents | money }}</p>
     }
 
     @if (loading()) {
@@ -70,12 +72,5 @@ export class EmployeeSelectPage {
     });
   }
 
-  protected initials(name: string): string {
-    return name
-      .split(/\s+/)
-      .map((part) => part[0])
-      .join('')
-      .slice(0, 2)
-      .toUpperCase();
-  }
+  protected readonly initials = initials;
 }

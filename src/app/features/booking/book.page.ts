@@ -8,15 +8,18 @@ import { Employee, Service } from '../../models';
 import { BizDatePipe } from '../../shared/biz-date.pipe';
 import { toApiError } from '../../shared/api-error';
 import { SlotPickerComponent } from '../../shared/slot-picker.component';
+import { MoneyPipe } from '../../shared/money.pipe';
 
 @Component({
   selector: 'app-book',
-  imports: [ReactiveFormsModule, RouterLink, SlotPickerComponent, BizDatePipe],
+  imports: [ReactiveFormsModule, RouterLink, SlotPickerComponent, BizDatePipe, MoneyPipe],
   template: `
     <a [routerLink]="['/services', serviceId(), 'employees']" class="back">← Choose someone else</a>
     @if (service() && employee()) {
       <h1>{{ service()!.title }} with {{ employee()!.name }}</h1>
-      <p class="muted">{{ service()!.duration_minutes }} min · {{ service()!.price_formatted }}</p>
+      <p class="muted">
+        {{ service()!.duration_minutes }} min · {{ service()!.price_cents | money }}
+      </p>
     } @else if (loadError()) {
       <p class="alert error">{{ loadError() }}</p>
     }

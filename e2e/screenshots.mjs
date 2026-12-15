@@ -91,9 +91,9 @@ async function openPage(browser, viewport, colorScheme = 'light') {
   return { context, page };
 }
 
-/** The Book button on each service card. The header nav also has a "Book" link (to /), so look only inside <main>. */
+/** The "Book <service>" button on each service card. The header nav has a bare "Book" link, so look only inside <main>. */
 function serviceBookLinks(page) {
-  return page.locator('main').getByRole('link', { name: 'Book', exact: true });
+  return page.locator('main').getByRole('link', { name: /^Book \S/ });
 }
 
 async function shot(page, name) {
@@ -115,7 +115,7 @@ async function bookingFlow(browser) {
   const { context, page } = await openPage(browser, VIEWPORTS.desktop);
 
   await page.goto(`${ORIGIN}/`);
-  await page.getByRole('heading', { name: 'Book an appointment' }).waitFor();
+  await page.getByRole('heading', { name: 'Book your next appointment' }).waitFor();
   await serviceBookLinks(page).first().waitFor();
   await shot(page, '01-services');
 
