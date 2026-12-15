@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -5,6 +6,7 @@ import { forkJoin } from 'rxjs';
 import { AdminService, ScheduleInput } from '../../core/admin.service';
 import { Employee, Schedule, ScheduleExclusion, WEEK_DAYS, WeekDay } from '../../models';
 import { toApiError } from '../../shared/api-error';
+import { BizDatePipe } from '../../shared/biz-date.pipe';
 
 interface DayDraft {
   on: boolean;
@@ -15,7 +17,7 @@ interface DayDraft {
 /** Working hours (schedules) and time off (exclusions) for one employee. */
 @Component({
   selector: 'app-employee-hours',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, BizDatePipe],
   template: `
     <a routerLink="/admin/employees" class="back">← Employees</a>
     <h1>{{ employee()?.name ?? 'Employee' }}: hours</h1>
@@ -29,7 +31,10 @@ interface DayDraft {
       @for (s of schedules(); track s.id) {
         <div class="schedule">
           <div class="row">
-            <strong>{{ s.period_starts }} to {{ s.period_ends }}</strong>
+            <strong
+              >{{ s.period_starts | bizDate: 'd MMM y' }} to
+              {{ s.period_ends | bizDate: 'd MMM y' }}</strong
+            >
             <button class="btn danger small" type="button" (click)="deleteSchedule(s)">
               Delete
             </button>
@@ -37,11 +42,13 @@ interface DayDraft {
           <ul class="week">
             @for (day of days; track day) {
               <li>
-                <span>{{ day.slice(0, 3) }}</span>
+                <span class="dow">{{ day.slice(0, 3) }}</span>
                 @if (s.days[day]; as h) {
-                  {{ h.starts_at.slice(0, 5) }}–{{ h.ends_at.slice(0, 5) }}
+                  <span class="hours"
+                    >{{ h.starts_at.slice(0, 5) }}–{{ h.ends_at.slice(0, 5) }}</span
+                  >
                 } @else {
-                  <span class="muted">off</span>
+                  <span class="hours muted">off</span>
                 }
               </li>
             }
@@ -90,7 +97,7 @@ interface DayDraft {
       <ul class="list compact">
         @for (x of exclusions(); track x.id) {
           <li class="row">
-            <span>{{ x.starts_at }} → {{ x.ends_at }}</span>
+            <span>{{ wallClock(x.starts_at) }} to {{ wallClock(x.ends_at) }}</span>
             <button class="btn danger small" type="button" (click)="deleteExclusion(x)">
               Remove
             </button>
@@ -118,6 +125,11 @@ export class EmployeeHoursPage {
   private readonly employeeId = () => Number(this.id());
 
   protected readonly days = WEEK_DAYS;
+
+  /** Time off comes as the salon's wall clock ("2026-12-20 09:00:00", no zone): show it as is. */
+  protected wallClock(value: string): string {
+    return formatDate(value.replace(' ', 'T'), 'EEE d MMM y, HH:mm', 'en-US');
+  }
   protected readonly employee = signal<Employee | null>(null);
   protected readonly schedules = signal<Schedule[]>([]);
   protected readonly exclusions = signal<ScheduleExclusion[]>([]);

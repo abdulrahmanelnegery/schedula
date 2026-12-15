@@ -441,8 +441,16 @@ img {
   margin: 0;
 }
 .success-mark {
-  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 0 0.75rem;
+  border-radius: 50%;
+  background: var(--success-soft);
   color: var(--success);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 .links {
   display: flex;
@@ -830,15 +838,22 @@ td.status-cell select {
   padding: 0;
   margin: 0.5rem 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: 0.25rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.4rem 1rem;
   font-size: 0.9rem;
 }
-.week li span:first-child {
-  display: inline-block;
-  width: 2.5rem;
+.week li {
+  display: flex;
+  gap: 0.5rem;
+}
+.week .dow {
+  width: 2.25rem;
   text-transform: capitalize;
   color: var(--muted);
+}
+.week .hours {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 details summary {
   cursor: pointer;
