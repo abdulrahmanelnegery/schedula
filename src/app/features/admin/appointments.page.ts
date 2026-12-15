@@ -57,7 +57,7 @@ import { StatusBadgeComponent } from '../../shared/status-badge.component';
             </tr>
           </thead>
           <tbody>
-            @for (a of appointments(); track a.uuid) {
+            @for (a of appointments(); track a) {
               <tr>
                 <td>{{ a.starts_at | bizDate: 'EEE d MMM, HH:mm' }}</td>
                 <td>
@@ -180,7 +180,11 @@ export class AdminAppointmentsPage implements OnInit {
     });
   }
 
-  /** Put the row's select back on its saved status (a new object makes ngModel re-render). */
+  /**
+   * Put the row's select back on its saved status. Rows are tracked by object, so a new
+   * object re-creates the row and its select shows the saved status again. (Tracking by
+   * uuid kept the old select, which went on showing the status that was refused.)
+   */
   private resetRow(a: Appointment): void {
     this.appointments.update((list) => list.map((x) => (x.uuid === a.uuid ? { ...x } : x)));
   }

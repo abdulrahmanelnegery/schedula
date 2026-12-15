@@ -48,10 +48,44 @@ src/app/
 
 ## How the Parts Talk to Each Other
 
-```
-page (features/*) ──► BookingService / AdminService / AuthService ──► ApiService ──► HttpClient
-        │                                                                   ▲
-        └──► shared components and pipes                    tokenInterceptor, unauthorizedInterceptor
+```mermaid
+flowchart LR
+    subgraph features["features/ (lazy pages)"]
+        BK["booking/*"]
+        AU["auth/*"]
+        CU["customer/*"]
+        AD["admin/*"]
+    end
+    subgraph shared["shared/"]
+        SP["SlotPickerComponent"]
+        SB["StatusBadgeComponent"]
+        HP["bizDate pipe, dates, toApiError"]
+    end
+    subgraph core["core/"]
+        BS["BookingService"]
+        AS["AdminService"]
+        AUS["AuthService<br/>signals + token"]
+        API["ApiService"]
+        G["guards"]
+        I["interceptors"]
+    end
+    BK --> BS
+    CU --> BS
+    AU --> AUS
+    AD --> AS
+    BK --> SP
+    CU --> SP
+    SP --> BS
+    features --> SB
+    features --> HP
+    BS --> API
+    AS --> API
+    AUS --> API
+    API --> HC["HttpClient"]
+    HC --> I
+    I --> NET["schedula-api /api/v1"]
+    G -.reads.-> AUS
+    I -.reads.-> AUS
 ```
 
 - **Pages never call `HttpClient`.** They call a feature service in `core/`, which calls `ApiService`. Only `ApiService` knows the base URL, so pages and services work with short paths like `/services`.
@@ -75,23 +109,34 @@ page (features/*) ──► BookingService / AdminService / AuthService ──�
 
 ## Routing Structure
 
+```mermaid
+flowchart TD
+    ROOT["/"] --> SL["services list"]
+    ROOT --> EMP["/services/:id/employees"]
+    ROOT --> BOOK["/book/:empId/:svcId"]
+    ROOT --> CONF["/confirmation/:uuid"]
+    ROOT --> LK["/lookup"]
+    ROOT --> GUEST["guestGuard"]
+    GUEST --> LOGIN["/login"]
+    GUEST --> REG["/register"]
+    ROOT --> PW["/forgot-password, /reset-password"]
+    ROOT --> AUTH["authGuard"]
+    AUTH --> MY["/my/appointments"]
+    ROOT --> ADM["adminGuard: /admin (AdminShellComponent)"]
+    ADM --> DASH["'' dashboard"]
+    ADM --> APPT["appointments"]
+    ADM --> EMPS["employees"]
+    ADM --> HRS["employees/:id (working hours)"]
+    ADM --> SVC["services"]
 ```
-/                         → services list
-/services/:id/employees   → pick an employee
-/book/:empId/:svcId       → pick a slot and book
-/confirmation/:uuid       → booking confirmed
-/lookup                   → find a booking by reference and email
-/login, /register         → guestGuard
-/forgot-password, /reset-password
-/my/appointments          → authGuard
-/admin                    → adminGuard: dashboard, appointments, employees, employees/:id (hours), services
-```
+
+Any other path goes back to `/`. Each route sets the page title, and route parameters bind straight to component inputs.
 
 ---
 
 ## API Models
 
-All models mirror the backend API response shape exactly. See `docs/API.md` in `schedula-api` for field definitions.
+All models mirror the backend API response shape. See `docs/API.md` in `schedula-api` for field definitions. `core/api-contract.spec.ts` checks that every call the app makes matches a route the API has; see [Tests](TESTS.md).
 
 ```ts
 // src/app/models/index.ts
@@ -103,7 +148,16 @@ export interface Appointment {
   starts_at: string;
   ends_at: string;
   canceled_at: string | null;
-  employee: Employee;
-  service: Service;
+  rescheduled_at: string | null;
+  employee?: Employee;
+  service?: Service;
 }
 ```
+
+---
+
+## More
+
+- [User stories](USER-STORIES.md) with acceptance criteria
+- [Flows](FLOWS.md): booking, the request pipeline, guards, sign in, cancel and move, admin status changes, working hours
+- [Tests and build](TESTS.md): measured numbers
