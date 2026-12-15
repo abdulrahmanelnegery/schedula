@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container bar">
-    <a routerLink="/" class="brand">Schedula</a>
+    <a routerLink="/" class="brand" aria-label="Schedula home"><app-brand /></a>
     <nav aria-label="Main">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
         >Book</a
@@ -24,7 +24,11 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container muted small">
-    Schedula: book a service with the right person at a time that is really free.
+  <div class="container footer-inner">
+    <app-brand />
+    <p class="muted small">
+      Pick a service, pick who you'd like to see, and book a time that is really free. Times are
+      shown in the salon's own clock.
+    </p>
   </div>
 </footer>

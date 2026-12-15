@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AdminService } from '../../core/admin.service';
 import { Stats } from '../../models';
 import { toApiError } from '../../shared/api-error';
+import { MoneyPipe } from '../../shared/money.pipe';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, MoneyPipe],
   template: `
     <h1>Dashboard</h1>
     @if (error()) {
@@ -22,7 +22,7 @@ import { toApiError } from '../../shared/api-error';
           <span class="value">{{ s.this_week_count }}</span><span class="label">This week</span>
         </div>
         <div class="stat">
-          <span class="value">{{ s.this_week_revenue_cents / 100 | number: '1.2-2' }}</span>
+          <span class="value">{{ s.this_week_revenue_cents | money }}</span>
           <span class="label">Revenue this week</span>
         </div>
         <a class="stat link" routerLink="/admin/appointments" [queryParams]="{ status: 'pending' }">
