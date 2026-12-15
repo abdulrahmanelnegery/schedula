@@ -4,6 +4,12 @@ Mirrors the backend phases. Frontend work starts after Phase 1 (backend complete
 
 ---
 
+## Where it stands
+
+Phases 1 to 5 are built and covered by unit tests (Jest). Errors show inline next to the form or page instead of as toasts. What is left is deployment (6.6) and polish items 6.2 and 6.3.
+
+---
+
 ## Phase 1 — Foundation
 
 *Goal: project can talk to the API, navigate routes, and handle auth.*
@@ -103,11 +109,9 @@ Mirrors the backend phases. Frontend work starts after Phase 1 (backend complete
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| Phase 1 | Foundation — HTTP, auth, routes | ⏳ Pending |
-| Phase 2 | Auth pages | ⏳ Pending |
-| Phase 3 | Public booking flow | ⏳ Pending |
-| Phase 4 | Customer area | ⏳ Pending |
-| Phase 5 | Admin dashboard | ⏳ Pending |
-| Phase 6 | Polish + deployment | ⏳ Pending |
-
-> Frontend phases are blocked on backend Phase 1 (schedule management, guest lookup, seeders).
+| Phase 1 | Foundation — HTTP, auth, routes | ✅ Done |
+| Phase 2 | Auth pages | ✅ Done |
+| Phase 3 | Public booking flow | ✅ Done |
+| Phase 4 | Customer area | ✅ Done (details and reschedule open inline in the list; no separate detail page) |
+| Phase 5 | Admin dashboard | ✅ Done (working hours at `/admin/employees/:id`) |
+| Phase 6 | Polish + deployment | 🟡 Responsive layout, dark mode, CI and an nginx example done; toasts, skeleton screens and CD to a server pending |

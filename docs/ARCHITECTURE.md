@@ -54,8 +54,8 @@ src/
 │   └── app.ts                   ← root component (shell only, router-outlet)
 │
 ├── environments/
-│   ├── environment.ts           ← { apiUrl: 'http://localhost:8000/api/v1' }
-│   └── environment.prod.ts      ← { apiUrl: 'https://yourdomain.com/api/v1' }
+│   ├── environment.ts           ← production: { apiUrl: '/api/v1' } (same domain as the API)
+│   └── environment.development.ts ← { apiUrl: 'http://localhost:8000/api/v1' } (used by ng serve)
 │
 └── main.ts
 ```
